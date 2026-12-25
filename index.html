@@ -8,7 +8,8 @@
  .cap{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000;z-index:3;padding:0 16px}
  #top{top:26px;font-size:clamp(19px,4.6vw,30px);font-weight:700}
  #sub{top:70px;font-size:clamp(14px,3.4vw,20px);opacity:.94}
- #bot{bottom:78px;font-size:clamp(20px,5vw,32px);font-style:italic;opacity:0;transition:opacity 1.6s}
+ #bot{bottom:86px;font-size:clamp(19px,4.8vw,30px);font-style:italic;opacity:0;transition:opacity 1.6s;z-index:6}
+ #bot span{display:inline-block;background:rgba(8,8,26,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 20px;backdrop-filter:blur(6px)}
  #code{position:fixed;left:18px;bottom:18px;z-index:4;background:rgba(10,12,28,.82);border:1px solid rgba(255,255,255,.22);
    border-radius:14px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11px,2.8vw,14px);
    line-height:1.55;backdrop-filter:blur(6px);max-width:min(86vw,430px);transition:opacity 1s}
@@ -21,7 +22,7 @@
 <canvas id="c"></canvas>
 <div class="cap" id="top">POV: you said you wanted flowers</div>
 <div class="cap" id="sub">he turned a whole garden into you 🦋</div>
-<div class="cap" id="bot">every flower led me to you, Safrin 🌸</div>
+<div class="cap" id="bot"><span>every flower led me to you, Safrin 🌸</span></div>
 <div id="code"><div class="title">● ● ●&nbsp; her-garden — three.js</div><div id="lines"></div></div>
 <button id="replay">↺ replay</button>
 <script>
@@ -184,12 +185,12 @@ function frame(now){
   // captions + code typing
   document.getElementById('top').style.opacity = t<4.2 ? 1 : Math.max(0,1-(t-4.2));
   document.getElementById('sub').style.opacity = t<4.2 ? 1 : Math.max(0,1-(t-4.2));
-  document.getElementById('bot').style.opacity = t>9.2 ? 1 : 0;
+  document.getElementById('bot').style.opacity = t>9.5 ? 1 : 0;
   const shown = Math.min(CODE.length, Math.max(0, Math.floor((t-1.0)/1.15)+1));
   const linesEl=document.getElementById('lines');
   const htmlNow = CODE.slice(0, t<1?0:shown).join('<br>');
   if(linesEl.innerHTML!==htmlNow) linesEl.innerHTML=htmlNow;
-  document.getElementById('code').style.opacity = t>9.6 ? 0.35 : 1;
+  document.getElementById('code').style.opacity = t<8.8 ? 1 : Math.max(0, 1-(t-8.8)/0.8); // code card leaves before caption arrives
   requestAnimationFrame(frame);
 }
 img.onload=()=>{ resize(); };
